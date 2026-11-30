@@ -1,0 +1,6 @@
+{
+  "name": "rental-app",
+  "private": true,
+  "type": "module",
+  "description": "Motorcycle rental manager. No build step: serve the folder as static files."
+}
