@@ -25,7 +25,7 @@ export function renderLogin(container, message = '') {
     err.textContent = '';
     run(btn, async () => {
       const { error } = await sb.auth.signInWithPassword({ email: usernameToEmail(email.value), password: pass.value });
-      if (error) { err.textContent = 'Wrong user ID or password'; return; }
+      if (error) { err.textContent = 'Wrong user ID or password' + (error.message && !/invalid login/i.test(error.message) ? ' (' + error.message + ')' : ''); return; }
       location.reload();
     });
   } }, h('h2', {}, APP_NAME), email, pass, err, btn);

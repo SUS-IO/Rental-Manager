@@ -7,7 +7,7 @@ import { icon } from '../../core/icons.js';
 import { USERNAME_RE } from '../../core/auth.js';
 
 async function callFn(body) {
-  const { data, error } = await sb.functions.invoke('create-user', { body });
+  const { data, error } = await sb.functions.invoke('admin-users', { body });
   if (error) throw new Error((await error.context?.json?.().catch(() => null))?.error || error.message);
   if (data?.error) throw new Error(data.error);
   return data;
